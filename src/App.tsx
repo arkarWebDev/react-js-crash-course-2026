@@ -1,14 +1,9 @@
-import Header from "./components/Header";
+import StateTest from "./components/StateTest";
 
 function App() {
-  const name = "Arkar";
-
   return (
-    <div>
-      <Header username="arkarwebdev" />
-      <h2 className="text-2xl my-10">Hello world</h2>
-      <p>I am {name.toUpperCase()}</p>
-      <p>I am {20 + 4} years old.</p>
+    <div className="p-8">
+      <StateTest />
     </div>
   );
 }
