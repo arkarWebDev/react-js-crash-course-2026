@@ -1,26 +1,52 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./Header";
 
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
 function StateTest() {
-  const [point, setPoint] = useState(0);
+  const [users, setUsers] = useState<User[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const increasePoint = () => {
-    setPoint((prev) => {
-      return prev + 1;
-    });
-  };
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+        if (!res.ok) {
+          throw new Error("Failed to fetch");
+        }
+        const data: User[] = await res.json();
+        setUsers(data);
+      } catch (error) {
+        console.log(error);
+        setError(error instanceof Error ? error.message : "Unknown error");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const decreasePoint = () => {
-    if (point === 0) return;
-    setPoint(point - 1);
-  };
+    fetchUsers();
+  }, []);
+
+  if (loading) {
+    return <p>Loading ...</p>;
+  }
+
+  if (error) {
+    return <p>Error: {error}</p>;
+  }
 
   return (
     <div>
-      <Header point={point} />
-      <h2>Point - {point}</h2>
-      <button onClick={increasePoint}>+</button>
-      <button onClick={decreasePoint}>-</button>
+      <Header point={0} />
+      {users.map((user, index) => (
+        <li key={index}>{user.email}</li>
+      ))}
     </div>
   );
 }
