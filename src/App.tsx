@@ -1,10 +1,16 @@
 import StateTest from "./components/StateTest";
 
+import { ThemeProvider } from "./context/ThemeContext";
+
 function App() {
   return (
-    <div className="p-8">
-      <StateTest />
-    </div>
+    <>
+      <ThemeProvider>
+        <div className="p-8">
+          <StateTest />
+        </div>
+      </ThemeProvider>
+    </>
   );
 }
 
