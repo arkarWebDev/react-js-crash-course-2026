@@ -1,7 +1,7 @@
 import Header from "./Header";
 import { useFetch } from "../hooks/useFetch";
 
-interface User {
+export interface User {
   id: number;
   name: string;
   email: string;
@@ -24,7 +24,7 @@ function StateTest() {
 
   return (
     <div>
-      <Header point={0} />
+      <Header />
       {users && users.map((user, index) => <li key={index}>{user.email}</li>)}
     </div>
   );

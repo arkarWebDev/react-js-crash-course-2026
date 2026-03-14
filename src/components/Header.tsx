@@ -1,15 +1,18 @@
-interface HeaderProps {
-  username?: string;
-  point: number;
-}
+import { Link, NavLink } from "react-router";
 
-function Header({ username, point }: HeaderProps) {
+function Header() {
   return (
     <header>
-      <h2>React App</h2>
-      {/* {username ? <p>username - {username}</p> : <p>no username found</p>} */}
-      {username && <p>username - {username}</p>}
-      <p>current point - {point}</p>
+      <div className="flex items-center gap-2">
+        <NavLink
+          className={({ isActive }) => (isActive ? "text-red-700" : "")}
+          to={"/"}
+        >
+          Home
+        </NavLink>
+        <Link to={"/about"}>About</Link>
+        <Link to={"/users"}>Users</Link>
+      </div>
     </header>
   );
 }
